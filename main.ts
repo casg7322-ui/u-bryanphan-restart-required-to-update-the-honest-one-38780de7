@@ -48,6 +48,12 @@ function validateLine(line: string): void {
   if (!/hosting the client call/.test(line)) {
     throw new Error("entry.txt must name the hosted call it interrupts");
   }
+  if (!/continues without you/.test(line)) {
+    throw new Error("entry.txt must keep the meeting-continues turn");
+  }
+  if (!/slide 1/.test(line) || !/camera on/.test(line) || !/background off/.test(line)) {
+    throw new Error("entry.txt must keep its three concrete consequences");
+  }
   if (!/return as Guest\.$/.test(line)) {
     throw new Error("entry.txt must land its punch on the final word");
   }
